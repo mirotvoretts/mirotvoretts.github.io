@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { ScrollTrigger } from '@shared/lib';
-import { Intro } from '@widgets/intro';
 import { HeroSection } from '@widgets/hero-section';
 import { ProjectsSection } from '@widgets/projects-section';
-import { BlogSection } from '@widgets/blog-section';
-import { LibrarySection } from '@widgets/library-section';
+import { PortfolioSection } from '@widgets/portfolio-section';
+import { EducationSection } from '@widgets/education-section';
+import { SkillsSection } from '@widgets/skills-section';
 import { ContactSection } from '@widgets/contact-section';
 
 export function HomePage() {
@@ -14,15 +14,16 @@ export function HomePage() {
   }, []);
 
   return (
-    <>
-      <Intro />
-      <main>
-        <HeroSection />
-        <ProjectsSection comingSoon kicker="Selected work" />
-        <BlogSection comingSoon />
-        <LibrarySection comingSoon />
-        <ContactSection />
-      </main>
-    </>
+    <main>
+      <HeroSection />
+      <ProjectsSection kicker={{ en: 'Selected work', ru: 'Избранные работы' }} />
+      <PortfolioSection
+        preview
+        kicker={{ en: 'My achievements', ru: 'Мои достижения' }}
+      />
+      <EducationSection />
+      <SkillsSection />
+      <ContactSection />
+    </main>
   );
 }

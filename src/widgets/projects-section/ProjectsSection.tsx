@@ -1,51 +1,35 @@
-import { ComingSoon, MoreLink, Section } from '@shared/ui';
+import { Section } from '@shared/ui';
 import { sections } from '@shared/config';
+import { useLocale, type Localized } from '@shared/lib';
 import { projects, ProjectCard } from '@entities/project';
 import { Reveal } from '@features/reveal-on-scroll';
 import styles from './ProjectsSection.module.css';
 
 interface ProjectsSectionProps {
-  limit?: number;
-  moreHref?: string;
   bordered?: boolean;
-  kicker?: string;
-  comingSoon?: boolean;
+  kicker?: Localized;
 }
 
-export function ProjectsSection({
-  limit,
-  moreHref,
-  bordered = true,
-  kicker,
-  comingSoon = false,
-}: ProjectsSectionProps) {
-  const shown = limit ? projects.slice(0, limit) : projects;
+export function ProjectsSection({ bordered = true, kicker }: ProjectsSectionProps) {
+  const { t } = useLocale();
   return (
     <Section
       id={sections.projects}
-      kicker={kicker}
-      title="Projects"
-      lead={
-        comingSoon
-          ? undefined
-          : 'Systems I have designed and shipped, from the data structures up. Each one exists to answer a question I could not answer any other way.'
-      }
+      kicker={kicker && t(kicker)}
+      title={t({ en: 'Projects', ru: 'Проекты' })}
+      lead={t({
+        en: 'Trading systems I work on: a project of my own and a product I build with a team.',
+        ru: 'Торговые системы, над которыми я работаю: мой собственный проект и продукт, который я развиваю в команде.',
+      })}
       bordered={bordered}
     >
-      {comingSoon ? (
-        <ComingSoon note="Selected systems work is being written up with the care it deserves. It will land here shortly." />
-      ) : (
-        <>
-          <div className={styles.list}>
-            {shown.map((project, index) => (
-              <Reveal key={project.title} delay={index * 80}>
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
-          </div>
-          {moreHref && <MoreLink to={moreHref}>All projects</MoreLink>}
-        </>
-      )}
+      <div className={styles.list}>
+        {projects.map((project, index) => (
+          <Reveal key={project.title} delay={index * 80}>
+            <ProjectCard project={project} />
+          </Reveal>
+        ))}
+      </div>
     </Section>
   );
 }

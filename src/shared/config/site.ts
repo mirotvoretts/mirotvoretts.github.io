@@ -1,17 +1,21 @@
+import type { Localized } from '@shared/lib';
+
 export interface NavItem {
-  label: string;
+  label: Localized;
   href: string;
+  section?: string;
 }
 
 export const site = {
-  name: 'Ilya Panov',
+  name: { en: 'Ilya Panov', ru: 'Илья Панов' } as Localized,
   initials: 'IP',
-  role: 'Software Engineer',
-  tagline: 'Building reliable software with C++ and Rust.',
-  location: 'Saint-Petersburg',
+  role: { en: 'Trading Systems Engineer', ru: 'Инженер торговых систем' } as Localized,
+  location: { en: 'Saint Petersburg', ru: 'Санкт-Петербург' } as Localized,
   portrait: '/portrait.jpg',
-  intro:
-    'I build systems software in C++ and Rust. Most of my attention goes to the parts nobody sees: memory layout, concurrency, and the failure modes that only show up under load.',
+  intro: {
+    en: 'I build trading systems in C++ and Rust and work in algorithmic trading, on projects at the intersection of mathematics, finance and low-latency systems. I am also into investing and competitive programming.',
+    ru: 'Я создаю торговые системы на C++ и Rust и занимаюсь алгоритмической торговлей. Работаю в проектах на стыке математики, финансов и low-latency систем. Увлекаюсь инвестициями и спортивным программированием.',
+  } as Localized,
   email: 'panoffilya@gmail.com',
   social: {
     github: 'https://github.com/mirotvoretts',
@@ -21,7 +25,9 @@ export const site = {
 } as const;
 
 export const navItems: NavItem[] = [
-  { label: 'Projects', href: '/projects' },
-  { label: 'Writing', href: '/writing' },
-  { label: 'Library', href: '/library' },
+  { label: { en: 'Projects', ru: 'Проекты' }, href: '/projects' },
+  { label: { en: 'Portfolio', ru: 'Портфолио' }, href: '/portfolio' },
+  { label: { en: 'Education', ru: 'Образование' }, href: '/', section: 'education' },
+  { label: { en: 'Skills', ru: 'Навыки' }, href: '/', section: 'skills' },
+  { label: { en: 'Contact', ru: 'Контакты' }, href: '/', section: 'contact' },
 ];

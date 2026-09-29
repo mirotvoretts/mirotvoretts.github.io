@@ -13,11 +13,14 @@ restrained and expensive. It is NOT a startup landing page or a flashy portfolio
 
 - React 18 + TypeScript (strict) + Vite.
 - Routing: React Router.
-- Animation: GSAP + ScrollTrigger for the cinematic intro and reveals; Lenis for
-  smooth scrolling.
-- Content: Markdown for blog posts and library items, rendered client-side.
-- Fonts: self-hosted Newsreader (serif headings) + Inter (sans body), both OFL.
-  Fraunces and Instrument Serif are banned as overused defaults.
+- Animation: GSAP + ScrollTrigger for reveals; Lenis for smooth scrolling. No
+  intro screen.
+- Content: typed data modules per entity; portfolio images in `public/portfolio`
+  rendered from the PDFs in `Portfolio/`.
+- i18n: English and Russian. Every user-facing string is a `Localized` value
+  (`@shared/lib`) rendered through `useLocale().t`; no hardcoded UI text.
+- Fonts: self-hosted Playfair Display SC (display headings) + Didact Gothic (sans
+  body), both OFL. Fraunces and Instrument Serif are banned as overused defaults.
 - Styling: plain CSS with design tokens as CSS custom properties. CSS Modules per
   component. No CSS framework.
 - Deploy: static build to GitHub Pages (`mirotvoretts.github.io`, base `/`) via
@@ -39,9 +42,10 @@ app  →  pages  →  widgets  →  features  →  entities  →  shared
 - Layer responsibilities:
   - `app` — routing, providers, global styles, bootstrap.
   - `pages` — whole pages composed from widgets.
-  - `widgets` — self-contained UI blocks (Header, Hero, sections, Footer, Intro).
-  - `features` — user interactions (copy email, reveal-on-scroll).
-  - `entities` — business units (Project, Post, LibraryItem, SocialLink): model + card.
+  - `widgets` — self-contained UI blocks (Header, Hero, sections, Footer).
+  - `features` — user interactions (copy email, reveal-on-scroll, view credential,
+    switch locale).
+  - `entities` — business units (Project, Credential, SocialLink): model + card.
   - `shared` — ui-kit, lib helpers, config, styles, assets. Depends on nothing internal.
 - Boundaries are enforced by ESLint (`eslint-plugin-boundaries`). A build with an
   upward or sideways import is invalid.
@@ -67,7 +71,8 @@ Palette (only these; no gradients):
 Design constraints (hard bans): no gradients, no glassmorphism, no neumorphism,
 no glowing effects, no oversized icons, no gaming aesthetics, no progress bars for
 skills. Large whitespace, perfect alignment, sophisticated proportions, minimal and
-restrained animation. Serif headings (Newsreader), sans body (Inter). Honor
+restrained animation. Display headings (Playfair Display SC), sans body (Didact
+Gothic). No caps lock: never use `text-transform: uppercase`. Honor
 `prefers-reduced-motion`.
 
 ## Backend Rules (Rust — future, only if needed)

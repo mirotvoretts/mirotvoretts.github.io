@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Container } from '@shared/ui';
 import { navItems, site } from '@shared/config';
+import { useLocale } from '@shared/lib';
+import { LocaleSwitch } from '@features/switch-locale';
 import styles from './Header.module.css';
 
 export function Header() {
   const [solid, setSolid] = useState(false);
+  const { t } = useLocale();
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 60);
@@ -19,31 +22,37 @@ export function Header() {
       <Container>
         <div className={styles.bar}>
           <Link className={styles.brand} to="/">
-            {site.name}
-            <span className={styles.brandRole}>{site.role}</span>
+            <span data-locale-fade>{t(site.name)}</span>
+            <span className={styles.brandRole} data-locale-fade>
+              {t(site.role)}
+            </span>
           </Link>
           <nav className={styles.nav}>
-            <span className={styles.anchors}>
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.href}
-                  className={({ isActive }) =>
-                    [styles.link, isActive ? styles.active : ''].join(' ')
-                  }
-                  to={item.href}
-                >
-                  {item.label}
-                </NavLink>
-              ))}
+            <span className={styles.anchors} data-locale-fade>
+              {navItems.map((item) =>
+                item.section ? (
+                  <Link
+                    key={item.href + (item.section ?? '')}
+                    className={`${styles.link} ${styles.sectionLink}`}
+                    to={item.href}
+                    state={{ scrollTo: item.section, at: Date.now() }}
+                  >
+                    {t(item.label)}
+                  </Link>
+                ) : (
+                  <NavLink
+                    key={item.href}
+                    className={({ isActive }) =>
+                      [styles.link, isActive ? styles.active : ''].join(' ')
+                    }
+                    to={item.href}
+                  >
+                    {t(item.label)}
+                  </NavLink>
+                ),
+              )}
             </span>
-            <a
-              className={`${styles.link} ${styles.github}`}
-              href={site.social.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
+            <LocaleSwitch />
           </nav>
         </div>
       </Container>

@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: var(--space-2xl);
-  padding-block: var(--space-xl);
+  padding-block: var(--space-2xl);
   border-top: 1px solid var(--color-border);
   transition: border-color var(--dur-mid) var(--ease-out);
 }
@@ -14,30 +14,56 @@
 .meta {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-}
-
-.head {
-  display: flex;
-  align-items: baseline;
   gap: var(--space-sm);
+  align-self: start;
 }
 
 .title {
-  font-size: var(--step-3);
+  font-size: var(--step-4);
   line-height: 1;
 }
 
-.year {
-  font-family: var(--font-sans);
+.summary {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.35;
+  color: var(--color-graphite);
+  max-width: 26ch;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
   font-size: var(--step--1);
+}
+
+.fact dt {
   color: var(--color-muted);
 }
 
-.tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5em;
+.fact dd {
+  color: var(--color-ink);
+  text-align: right;
+}
+
+.factLink {
+  color: var(--color-accent);
+  border-bottom: 1px solid currentColor;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.factLink:hover {
+  color: var(--color-accent-ink);
 }
 
 .body {
@@ -47,31 +73,40 @@
 }
 
 .description {
-  font-family: var(--font-sans);
   font-size: var(--step-1);
   line-height: 1.55;
   color: var(--color-ink);
 }
 
-.arch {
+.highlights {
   display: flex;
   flex-direction: column;
-  gap: 0.4em;
+  gap: var(--space-sm);
 }
 
-.archLabel {
-  font-family: var(--font-sans);
-  font-size: var(--step--1);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.archBody {
-  font-family: var(--font-sans);
-  font-size: var(--step-0);
+.highlight {
+  position: relative;
+  padding-left: 1.6em;
   line-height: 1.6;
   color: var(--color-graphite);
+  max-width: var(--measure);
+}
+
+.highlight::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.8em;
+  height: 1px;
+  background-color: var(--color-accent);
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: var(--space-2xs);
 }
 
 .foot {
@@ -81,7 +116,7 @@
 @media (max-width: 820px) {
   .row {
     grid-template-columns: 1fr;
-    gap: var(--space-md);
-    padding-block: var(--space-lg);
+    gap: var(--space-lg);
+    padding-block: var(--space-xl);
   }
 }

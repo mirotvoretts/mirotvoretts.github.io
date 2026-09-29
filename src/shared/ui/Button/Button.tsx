@@ -19,9 +19,7 @@ export function Button({
   className = '',
   ...rest
 }: ButtonProps) {
-  const classes = [styles.button, styles[variant], className]
-    .filter(Boolean)
-    .join(' ');
+  const classes = [styles.button, styles[variant], className].filter(Boolean).join(' ');
   const inner = (
     <>
       {children}

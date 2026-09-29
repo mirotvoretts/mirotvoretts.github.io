@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/newsreader';
-import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource/playfair-display-sc/400.css';
+import '@fontsource/playfair-display-sc/700.css';
+import '@fontsource/didact-gothic/400.css';
 import '@shared/styles/tokens.css';
 import '@shared/styles/global.css';
 import { App } from '@app/index';
