@@ -20,6 +20,7 @@ interface PortfolioSectionProps {
 
 const groups: { kind: CredentialKind; title: Localized }[] = [
   { kind: 'olympiad', title: { en: 'Olympiads', ru: 'Олимпиады' } },
+  { kind: 'award', title: { en: 'Awards and programmes', ru: 'Награды и программы' } },
   { kind: 'course', title: { en: 'Courses', ru: 'Курсы' } },
 ];
 

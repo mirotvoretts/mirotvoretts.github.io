@@ -1,6 +1,6 @@
 import type { Localized } from '@shared/lib';
 
-export type CredentialKind = 'olympiad' | 'course';
+export type CredentialKind = 'olympiad' | 'award' | 'course';
 export type CredentialOrientation = 'landscape' | 'portrait';
 
 export interface Credential {
@@ -109,6 +109,34 @@ export const credentials: Credential[] = [
     ...asset('nto-physics'),
   },
   {
+    id: 'alfa-scholarship',
+    kind: 'award',
+    title: { en: 'Alfa-Future Scholarship', ru: 'Стипендия «Альфа-Будущее»' },
+    distinction: { en: 'Winner', ru: 'Победитель' },
+    issuer: { en: 'Alfa-Bank', ru: 'Альфа-Банк' },
+    year: '2026',
+    caption: {
+      en: 'Certificate of a winner of the Alfa-Future scholarship programme run by Alfa-Bank for students.',
+      ru: 'Сертификат победителя стипендиальной программы Альфа-Банка для студентов «Альфа-Будущее Стипендии».',
+    },
+    orientation: 'portrait',
+    ...asset('alfa-scholarship'),
+  },
+  {
+    id: 'tbank-invest-premarket',
+    kind: 'award',
+    title: { en: 'Invest. Premarket', ru: 'Инвест. Премаркет' },
+    distinction: { en: 'Deep Dive participant', ru: 'Участник этапа Deep Dive' },
+    issuer: { en: 'T-Bank', ru: 'Т-Банк' },
+    year: '2026',
+    caption: {
+      en: 'Certificate of participation in the Deep Dive stage of T-Bank’s Invest. Premarket programme, earned as team To The Moon.',
+      ru: 'Сертификат участника этапа Deep Dive программы Т-Банка «Инвест. Премаркет» в составе команды To The Moon.',
+    },
+    orientation: 'portrait',
+    ...asset('tbank-invest-premarket'),
+  },
+  {
     id: 'quantra-mm-certificate',
     kind: 'course',
     title: {
@@ -155,5 +183,19 @@ export const credentials: Credential[] = [
     },
     orientation: 'landscape',
     ...asset('mcp-certificate'),
+  },
+  {
+    id: 'vtb-grants-certificate',
+    kind: 'course',
+    title: { en: 'VTB Named Grants', ru: 'Именные гранты ВТБ' },
+    distinction: { en: 'Certificate of participation', ru: 'Сертификат участника' },
+    issuer: { en: 'VTB', ru: 'ВТБ' },
+    year: '2026',
+    caption: {
+      en: 'Online course of the VTB Named Grants programme: critical thinking, project and product management, AI agents and how AI is changing professions, and personal investing.',
+      ru: 'Образовательный онлайн-курс программы «Именные гранты ВТБ»: критическое мышление, управление проектами и продуктом, ИИ-агенты и влияние ИИ на профессии, личные инвестиции.',
+    },
+    orientation: 'portrait',
+    ...asset('vtb-grants-certificate'),
   },
 ];
