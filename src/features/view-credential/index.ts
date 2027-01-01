@@ -1,1 +1,0 @@
-export { CredentialLightbox } from './CredentialLightbox';

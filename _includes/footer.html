@@ -1,0 +1,15 @@
+{% assign author = site.data.authors[page.author] %}
+{% assign ui = site.data.ui-text[page.locale] %}
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    <li><strong>{{ ui.follow_label }}</strong></li>
+    <li><a href="{{ author.telegram }}"><i class="fab fa-telegram" aria-hidden="true"></i> Telegram</a></li>
+    <li><a href="mailto:{{ author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> {{ ui.email_label }}</a></li>
+    <li><a href="https://github.com/{{ author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+  </ul>
+</div>
+
+<div class="page__footer-copyright">
+  &copy; {{ site.time | date: '%Y' }} {{ author.name }}, {{ ui.powered_by }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, {{ ui.fork_of }} <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.<br />
+  {{ ui.updated_label }} {{ site.time | date: '%Y-%m-%d' }}
+</div>

@@ -1,0 +1,109 @@
+locale                   : "ru"
+site_theme               : "default"
+title                    : "Илья Панов"
+title_separator          : "-"
+name                     : "Ilya Panov"
+description              : "Ilya Panov - algorithmic trading systems and quantitative research"
+url                      : https://mirotvoretts.github.io
+baseurl                  : ""
+repository               : "mirotvoretts/mirotvoretts.github.io"
+
+breadcrumbs              : false
+words_per_minute         : 160
+future                   : true
+read_more                : "disabled"
+atom_feed:
+  hide                   : true
+og_image                 : "profile.jpg"
+social:
+  type                   : Person
+  name                   : "Ilya Panov"
+  links:
+    - https://github.com/mirotvoretts
+    - https://www.linkedin.com/in/illidvn
+    - https://orcid.org/0009-0006-8019-2111
+    - https://t.me/illidvn
+analytics:
+  provider               : "false"
+
+include:
+  - _pages
+  - files
+exclude:
+  - .github
+  - .sass-cache
+  - assets/js/_main.js
+  - assets/js/theme.js
+  - assets/js/plugins
+  - CLAUDE.md
+  - "ilya_panov_cv*.pdf"
+  - Dockerfile
+  - docker-compose.yaml
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - dist
+  - node_modules
+  - package.json
+  - package-lock.json
+  - vendor
+
+encoding: "utf-8"
+markdown_ext: "markdown,mkdown,mkdn,mkd,md"
+markdown: kramdown
+highlighter: rouge
+excerpt_separator: "\n\n"
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  entity_output: as_char
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+
+collections:
+  publications:
+    output: true
+  portfolio:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: single
+      author_profile: true
+      locale: ru
+      author: ru
+  - scope:
+      path: "_pages/en"
+    values:
+      locale: en
+      author: en
+  - scope:
+      path: "_publications/en"
+    values:
+      locale: en
+      author: en
+  - scope:
+      path: "_portfolio/en"
+    values:
+      locale: en
+      author: en
+
+sass:
+  sass_dir: _sass
+  style: compressed
+
+permalink: /:categories/:title/
+timezone: Europe/Moscow
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+compress_html:
+  clippings: all
+  comments: ["<!-- ", " -->"]
+  ignore:
+    envs: development

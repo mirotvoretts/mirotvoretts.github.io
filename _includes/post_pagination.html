@@ -1,0 +1,27 @@
+{% include base_path %}
+{% if page.collection %}
+{% assign ui = site.data.ui-text[page.locale] %}
+{% assign siblings = site[page.collection] | where: "locale", page.locale %}
+{% assign previous_item = nil %}
+{% assign next_item = nil %}
+{% for item in siblings %}
+  {% if item.url == page.url %}
+    {% unless forloop.first %}{% assign previous_index = forloop.index0 | minus: 1 %}{% assign previous_item = siblings[previous_index] %}{% endunless %}
+    {% unless forloop.last %}{% assign next_item = siblings[forloop.index] %}{% endunless %}
+  {% endif %}
+{% endfor %}
+{% if previous_item or next_item %}
+  <nav class="pagination">
+    {% if previous_item %}
+      <a href="{{ base_path }}{{ previous_item.url }}" class="pagination--pager" title="{{ previous_item.title | escape }}">{{ ui.pagination_previous }}</a>
+    {% else %}
+      <a class="pagination--pager disabled" aria-disabled="true">{{ ui.pagination_previous }}</a>
+    {% endif %}
+    {% if next_item %}
+      <a href="{{ base_path }}{{ next_item.url }}" class="pagination--pager" title="{{ next_item.title | escape }}">{{ ui.pagination_next }}</a>
+    {% else %}
+      <a class="pagination--pager disabled" aria-disabled="true">{{ ui.pagination_next }}</a>
+    {% endif %}
+  </nav>
+{% endif %}
+{% endif %}

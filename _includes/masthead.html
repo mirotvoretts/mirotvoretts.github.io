@@ -1,0 +1,30 @@
+{% include base_path %}
+{% include alternate_url %}
+{% assign ui = site.data.ui-text[page.locale] %}
+{% if page.locale == "en" %}{% assign home_url = "/en/" %}{% assign other_locale = "ru" %}{% else %}{% assign home_url = "/" %}{% assign other_locale = "en" %}{% endif %}
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        <ul class="visible-links">
+          <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == home_url %}selected{% endif %}">
+            <a href="{{ base_path }}{{ home_url }}">{{ site.data.authors[page.author].name }}</a>
+          </li>
+          {% for link in site.data.navigation[page.locale] %}
+            <li class="masthead__menu-item {% if page.url contains link.url %}selected{% endif %}">
+              <a href="{{ base_path }}{{ link.url }}">{{ link.title }}</a>
+            </li>
+          {% endfor %}
+          <li class="masthead__menu-item persist tail">
+            {% if page.translated != false %}<a href="{{ base_path }}{{ alternate_url }}" hreflang="{{ other_locale }}" lang="{{ other_locale }}" title="{{ ui.switch_locale }}" aria-label="{{ ui.switch_locale }}">{{ ui.switch_label }}</a>{% endif %}
+          </li>
+          <li id="theme-toggle" class="masthead__menu-item persist">
+            <button type="button" aria-label="{{ ui.theme_label }}"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="{{ ui.theme_label }}"></i></button>
+          </li>
+        </ul>
+        <button class="greedy-nav__toggle" type="button"><span class="navicon"></span></button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>

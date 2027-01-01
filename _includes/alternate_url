@@ -1,0 +1,1 @@
+{% if page.locale == "en" %}{% assign ru_url = page.url | remove_first: "/en" %}{% assign en_url = page.url %}{% assign alternate_url = ru_url %}{% else %}{% assign ru_url = page.url %}{% assign en_url = page.url | prepend: "/en" %}{% assign alternate_url = en_url %}{% endif %}

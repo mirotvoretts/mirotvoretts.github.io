@@ -1,0 +1,11 @@
+{% include base_path %}
+<div class="list__item">
+  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+    <h2 class="archive__item-title" itemprop="headline">
+      <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ post.title }}</a>
+    </h2>
+    {% if post.status %}<p><i>{{ post.status }}</i></p>{% endif %}
+    <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>
+    {% if post.link %}<p class="archive__item-excerpt"><a href="{{ post.link }}">{{ post.link_label | default: site.data.ui-text[page.locale].ext_link_label }}</a></p>{% endif %}
+  </article>
+</div>
