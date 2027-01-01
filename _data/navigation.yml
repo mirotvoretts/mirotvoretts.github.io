@@ -1,0 +1,18 @@
+ru:
+  - title: "Публикации"
+    url: /publications/
+  - title: "Проекты"
+    url: /projects/
+  - title: "Портфолио"
+    url: /portfolio/
+  - title: "Резюме"
+    url: /cv/
+en:
+  - title: "Publications"
+    url: /en/publications/
+  - title: "Projects"
+    url: /en/projects/
+  - title: "Portfolio"
+    url: /en/portfolio/
+  - title: "CV"
+    url: /en/cv/

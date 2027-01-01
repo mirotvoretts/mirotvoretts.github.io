@@ -1,0 +1,15 @@
+---
+layout: archive
+title: "Публикации"
+permalink: /publications/
+description: "Исследовательские работы Ильи Панова"
+---
+
+<p>Опубликованных статей пока нет, несколько работ в процессе. Ниже коротко о том, что я изучаю. Мой профиль: <a href="https://orcid.org/0009-0006-8019-2111">ORCID 0009-0006-8019-2111</a>.</p>
+
+<h2>В работе</h2>
+
+{% assign items = site.publications | where: "locale", page.locale %}
+{% for post in items %}
+  {% include archive-single.html %}
+{% endfor %}

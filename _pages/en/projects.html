@@ -1,0 +1,11 @@
+---
+layout: archive
+title: "Projects"
+permalink: /en/projects/
+description: "Projects by Ilya Panov"
+---
+
+{% assign items = site.portfolio | where: "locale", page.locale %}
+{% for post in items %}
+  {% include archive-single.html %}
+{% endfor %}

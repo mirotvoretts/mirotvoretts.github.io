@@ -1,0 +1,15 @@
+---
+layout: archive
+title: "Publications"
+permalink: /en/publications/
+description: "Research by Ilya Panov"
+---
+
+<p>I have no published papers yet; several are in progress. Below is a short overview of what I am studying. My profile: <a href="https://orcid.org/0009-0006-8019-2111">ORCID 0009-0006-8019-2111</a>.</p>
+
+<h2>In progress</h2>
+
+{% assign items = site.publications | where: "locale", page.locale %}
+{% for post in items %}
+  {% include archive-single.html %}
+{% endfor %}
